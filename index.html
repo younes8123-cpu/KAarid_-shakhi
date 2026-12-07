@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6c55c9">
+<title>دفترچه خریدهای شخصی من</title>
+<style>
+:root{--ink:#302d49;--muted:#85819b;--purple:#7057cf;--pink:#ed77a8;--mint:#55bda5;--gold:#f2b84b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:15px 12px 34px;font-family:Tahoma,"Vazirmatn",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#ffe4ef 0,transparent 28%),radial-gradient(circle at 95% 35%,#e0f8f2 0,transparent 30%),linear-gradient(145deg,#f4efff,#fff9ed 55%,#eef9ff)}
+.app{max-width:620px;margin:auto}
+.hero{position:relative;overflow:hidden;padding:22px 19px 20px;border-radius:28px;color:#fff;background:linear-gradient(125deg,#7057cf,#9b65d8 55%,#ed78a7);box-shadow:0 13px 28px #7358c633}
+.hero:before{content:"🛍️";position:absolute;left:15px;top:17px;font-size:66px;opacity:.22;transform:rotate(-13deg)}
+.hero:after{content:"✦";position:absolute;left:105px;bottom:7px;font-size:32px;opacity:.25}
+.eyebrow{font-size:12px;opacity:.9}.hero h1{font-size:24px;margin:10px 0 7px}.hero p{font-size:12px;line-height:1.9;margin:0;opacity:.94}
+.today{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:8px 12px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff20;font-size:12px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.stat{border-radius:19px;padding:13px;background:#ffffffdf;border:1px solid #fff;box-shadow:0 6px 17px #5949a011}
+.stat small{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:18px;margin-top:7px;color:#5945ae}
+.panel{margin-top:13px;padding:16px;background:#ffffffed;border:1px solid #fff;border-radius:23px;box-shadow:0 8px 23px #5949a012}
+.panel h2{font-size:15px;margin:0 0 13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fields input,.fields select{width:100%;min-width:0;padding:13px 11px;border:1px solid #e6e0f3;border-radius:13px;background:#fcfbff;color:var(--ink);font:13px Tahoma;outline:none}
+.fields input:focus,.fields select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7057cf18}
+.wide{grid-column:1/-1}.datebox{position:relative}.datebox label{display:block;font-size:11px;color:#79728f;margin:0 3px 6px}
+.add{width:100%;margin-top:10px;padding:14px;border:0;border-radius:15px;color:#fff;background:linear-gradient(100deg,#7057cf,#a064d7);font:bold 14px Tahoma;box-shadow:0 6px 14px #7057cf35}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.filter{padding:8px 13px;border:1px solid #e8e2f4;border-radius:30px;background:#faf8ff;color:#716b87;font:12px Tahoma}
+.filter.active{background:#7057cf;border-color:#7057cf;color:#fff}
+.items{display:flex;flex-direction:column;gap:9px}
+.item{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #eee9f7;border-radius:16px;background:linear-gradient(110deg,#fff,#fbfaff)}
+.item.done{background:#f2fbf7;opacity:.78}.check{width:22px;height:22px;accent-color:#55bda5;flex-shrink:0}
+.itemmain{flex:1;min-width:0}.itemname{font-size:13px;font-weight:bold;overflow-wrap:anywhere}.done .itemname{text-decoration:line-through;color:#89968f}
+.meta{font-size:10px;line-height:1.8;color:var(--muted);margin-top:5px}.price{font-size:11px;font-weight:bold;color:#5945ae;white-space:nowrap}
+.del{width:31px;height:31px;border:0;border-radius:10px;background:#ffe9ef;color:#c45c7e;font-size:18px}
+.empty{text-align:center;padding:23px 8px;color:#9993aa;font-size:12px}.empty span{display:block;font-size:36px;margin-bottom:8px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.clear{border:0;border-radius:12px;padding:10px 11px;background:#fff0ee;color:#b45e65;font:11px Tahoma}
+.hint{text-align:center;font-size:10px;line-height:2;color:#8d88a0;margin:16px 0 0}
+@media(min-width:520px){body{padding-top:28px}.hero{padding:27px}.hero h1{font-size:28px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+\n</head>
+<body>
+<main class="app">
+<header class="hero">
+ <div class="eyebrow">دفترچه کوچک مدیریت هزینه‌ها</div>
+ <h1>خریدهای شخصی من</h1>
+ <p>خریدهایت را با تاریخ شمسی ثبت کن، انجام‌شده‌ها را تیک بزن و هزینه‌هایت را زیر نظر داشته باش 🌷</p>
+ <div class="today">📅 امروز: <strong id="today">...</strong></div>
+</header>
+<section class="summary">
+ <div class="stat"><small>🧺 تعداد خریدها</small><strong id="count">۰</strong></div>
+ <div class="stat"><small>💰 مجموع هزینه‌ها</small><strong id="total">۰ تومان</strong></div>
+</section>
+<section class="panel">
+ <h2>✨ ثبت یک خرید تازه</h2>
+ <form id="form">
+  <div class="fields">
+   <input id="name" class="wide" placeholder="نام کالا؛ مثلاً نان، شیر، دفتر..." required maxlength="70">
+   <div class="datebox wide"><label for="date">📅 تاریخ خرید (شمسی)</label><input id="date" type="text" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۱۶" maxlength="10" required></div>
+   <input id="price" inputmode="numeric" type="number" min="0" placeholder="قیمت (تومان)">
+   <input id="qty" inputmode="numeric" type="number" min="1" value="1" placeholder="تعداد">
+   <select id="category" class="wide"><option>خوراکی</option><option>خانه و آشپزخانه</option><option>بهداشتی</option><option>پوشاک</option><option>لوازم شخصی</option><option>سایر</option></select>
+  </div>
+  <button class="add" type="submit">＋ افزودن به دفترچه خرید</button>
+ </form>
+</section>
+<section class="panel">
+ <h2>🛒 فهرست خریدهای من</h2>
+ <div class="toolbar"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="todo">مانده</button><button class="filter" data-filter="done">خریداری‌شده</button></div>
+ <div id="items" class="items"><div class="empty"><span>🛍️</span>هنوز خریدی ثبت نکرده‌ای</div></div>
+ <div class="footer"><small id="progress" style="color:#85819b">۰ خرید انجام شده</small><button id="clear" class="clear" type="button">پاک کردن انجام‌شده‌ها</button></div>
+</section>
+<p class="hint">💜 اطلاعات خریدها روی همین گوشی ذخیره می‌شود.<br>تاریخ‌ها بر پایه تقویم هجری شمسی نمایش داده می‌شوند.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const todayJalali=()=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('٫','/');
+const toLatin=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const validDate=s=>/^1[34]\d{2}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])$/.test(toLatin(s));
+const today=todayJalali();
+$('today').textContent=today;
+$('date').value=today;
+let list=[];
+try{list=JSON.parse(localStorage.getItem('myPersonalShoppingV1')||'[]')}catch(e){list=[]}
+list=list.map(x=>({...x,date:x.date||today}));
+let filter='all';
+const save=()=>localStorage.setItem('myPersonalShoppingV1',JSON.stringify(list));
+function render(){
+ const shown=list.filter(x=>filter==='all'||(filter==='todo'&&!x.done)||(filter==='done'&&x.done));
+ $('count').textContent=fa(list.length);
+ $('total').textContent=fa(list.reduce((s,x)=>s+(Number(x.price)||0)*(Number(x.qty)||1),0))+' تومان';
+ $('progress').textContent=fa(list.filter(x=>x.done).length)+' خرید انجام شده';
+ $('items').innerHTML='';
+ if(!shown.length){$('items').innerHTML='<div class="empty"><span>🛍️</span>'+(list.length?'موردی در این بخش نیست':'هنوز خریدی ثبت نکرده‌ای')+'</div>';return}
+ shown.forEach(x=>{
+  const el=document.createElement('div');el.className='item'+(x.done?' done':'');
+  const cb=document.createElement('input');cb.type='checkbox';cb.className='check';cb.checked=!!x.done;cb.setAttribute('aria-label','خریداری شد');cb.onchange=()=>{x.done=cb.checked;save();render()};
+  const main=document.createElement('div');main.className='itemmain';
+  const nm=document.createElement('div');nm.className='itemname';nm.textContent=x.name;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent='📅 '+x.date+'  ·  '+x.category+'  ·  تعداد: '+fa(x.qty);
+  main.append(nm,meta);
+  const pr=document.createElement('div');pr.className='price';pr.textContent=x.price?fa(x.price*x.qty)+' تومان':'بدون قیمت';
+  const del=document.createElement('button');del.className='del';del.textContent='×';del.title='حذف';del.onclick=()=>{list=list.filter(y=>y.id!==x.id);save();render()};
+  el.append(cb,main,pr,del);$('items').append(el);
+ });
+}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim(),date=toLatin($('date').value.trim()).replaceAll('-','/');
+ if(!name)return;
+ if(!validDate(date)){alert('لطفاً تاریخ شمسی را به شکل ۱۴۰۵/۰۹/۱۶ وارد کنید.');$('date').focus();return}
+ list.unshift({id:Date.now()+Math.random(),name,date,price:Math.max(0,Number($('price').value)||0),qty:Math.max(1,Number($('qty').value)||1),category:$('category').value,done:false});
+ save();$('form').reset();$('date').value=today;$('qty').value=1;$('name').focus();filter='all';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();
+});
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(z=>z.classList.toggle('active',z===b));render()});
+$('clear').onclick=()=>{list=list.filter(x=>!x.done);save();render()};
+render();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+\n</body>
+</html>
